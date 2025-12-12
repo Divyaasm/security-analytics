@@ -200,6 +200,7 @@ configurations {
 
 dependencies {
     javaRestTestImplementation project.sourceSets.main.runtimeClasspath
+    javaRestTestImplementation "org.opensearch.alerting:alerting-spi:${alerting_spi_build}"
     implementation group: 'org.apache.commons', name: 'commons-lang3', version: "${versions.commonslang}"
     compileOnly "org.antlr:antlr4-runtime:4.10.1"
     compileOnly "com.cronutils:cron-utils:9.1.7"
