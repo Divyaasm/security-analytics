@@ -34,12 +34,12 @@ buildscript {
 
         alerting_spi_build = opensearch_build
         if (isSnapshot) {
+            alerting_spi_build += "-SNAPSHOT"
             opensearch_build += "-SNAPSHOT"
 
             // TODO consider enabling snapshot options once SA commons is published to maven central
 //            sa_commons_version += "-SNAPSHOT"
         }
-        alerting_spi_build += "-SNAPSHOT"
         common_utils_version = System.getProperty("common_utils.version", opensearch_build)
         kotlin_version = '1.8.21'
 
@@ -200,7 +200,6 @@ configurations {
 
 dependencies {
     javaRestTestImplementation project.sourceSets.main.runtimeClasspath
-    javaRestTestImplementation "org.opensearch.alerting:alerting-spi:${alerting_spi_build}"
     implementation group: 'org.apache.commons', name: 'commons-lang3', version: "${versions.commonslang}"
     compileOnly "org.antlr:antlr4-runtime:4.10.1"
     compileOnly "com.cronutils:cron-utils:9.1.7"
@@ -208,7 +207,7 @@ dependencies {
     compileOnly "org.opensearch.client:opensearch-rest-client:${opensearch_version}"
     compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${kotlin_version}"
     compileOnly "org.opensearch:opensearch-job-scheduler-spi:${opensearch_build}"
-    compileOnly "org.opensearch.alerting:alerting-spi:${alerting_spi_build}"
+    compileOnly "org.opensearch.alerting:alerting-spi:3.4.0.0-SNAPSHOT"
     implementation "org.apache.commons:commons-csv:1.10.0"
     implementation 'com.jayway.jsonpath:json-path:2.9.0'
     implementation 'net.minidev:json-smart:2.5.2'
